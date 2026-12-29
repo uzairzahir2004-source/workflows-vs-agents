@@ -46,7 +46,7 @@ Open `index.html` in a browser.
 ### Option 2: Serve locally
 
 ```powershell
-npx serve .
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
 Then visit the local address printed by the server.
