@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A professional comparison of fixed workflows and AI agents.">
+  <title>Workflows vs Agents</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="hero" id="top">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Workflows vs Agents home">
+        <span class="brand-mark" aria-hidden="true">W/A</span>
+        <span>Workflows vs Agents</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Toggle navigation</span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#fundamentals">Fundamentals</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#examples">Examples</a>
+        <a href="#recommendations">Recommendations</a>
+      </div>
+    </nav>
+    <div class="hero-content shell">
+      <p class="eyebrow">Architecture decision brief</p>
+      <h1>Fixed pipelines or free-running agents?</h1>
+      <p class="hero-lede">Choose the simplest reliable system that can meet the business outcome. Predictability is a feature—not a limitation.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#fundamentals">Explore the comparison</a>
+        <button class="button button-quiet" type="button" data-scroll-target="#recommendations">View recommendations</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="summary shell" aria-labelledby="summary-title">
+      <article class="summary-card">
+        <p class="card-kicker">Fixed workflow</p>
+        <h2 id="summary-title">When the path is known</h2>
+        <p>Predefined steps, deterministic rules, and explicit control points turn a repeatable process into a dependable system.</p>
+      </article>
+      <article class="summary-card summary-card-accent">
+        <p class="card-kicker">AI agent</p>
+        <h2>When the path emerges</h2>
+        <p>An AI plans, chooses tools, and adapts as it works—but must be bounded, observable, and governed.</p>
+      </article>
+    </section>
+
+    <section class="section shell" id="fundamentals">
+      <div class="section-heading">
+        <p class="eyebrow">01 / Fundamentals</p>
+        <h2>Two different operating models</h2>
+      </div>
+      <div class="principle-grid">
+        <article class="principle">
+          <span class="step-number">01</span>
+          <h3>Fixed workflows</h3>
+          <p>A fixed workflow is an explicit sequence of steps. Inputs enter through known boundaries; rules decide each transition; outputs are produced or the process stops with a clear error.</p>
+          <ul>
+            <li>Declarative or imperative automation</li>
+            <li>Known happy path and failure states</li>
+            <li>Human approvals at defined gates</li>
+            <li>Fast, auditable, repeatable execution</li>
+          </ul>
+        </article>
+        <article class="principle">
+          <span class="step-number">02</span>
+          <h3>AI agents</h3>
+          <p>An AI agent uses a model to reason over context, select or call tools, and decide subsequent actions. It is useful when inputs are ambiguous and a fixed route cannot cover the solution space.</p>
+          <ul>
+            <li>Goal-directed task planning</li>
+            <li>Dynamic tool and information use</li>
+            <li>Adaptive interpretation and synthesis</li>
+            <li>Higher uncertainty and operating cost</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="comparison">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Decision factors</p>
+          <h2>Compare what matters to the business</h2>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Workflow and agent comparison" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Factor</th>
+                <th scope="col">Fixed workflow</th>
+                <th scope="col">AI agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Cost</th><td>Usually low and predictable after implementation</td><td>Variable: model calls, tools, retries, and supervision add cost</td></tr>
+              <tr><th scope="row">Reliability</th><td>High for known inputs and stable rules</td><td>Best effort; can hallucinate or choose invalid actions</td></tr>
+              <tr><th scope="row">Speed</th><td>Fast, with little or no model latency</td><td>Slower due to reasoning and tool cycles</td></tr>
+              <tr><th scope="row">Scalability</th><td>Efficiently parallelizable and capacity-planned</td><td>Costs and latency scale with task complexity</td></tr>
+              <tr><th scope="row">Maintainability</th><td>Clear code and rules, but many edge cases require updates</td><td>Prompts and tool contracts evolve; behavior needs continuous evaluation</td></tr>
+              <tr><th scope="row">Control</th><td>Explicit permissions and deterministic transitions</td><td>Requires budgets, allowlists, approvals, and stopping rules</td></tr>
+              <tr><th scope="row">Adaptability</th><td>Limited unless rules or integrations are changed</td><td>Strong for varied language and incomplete information</td></tr>
+              <tr><th scope="row">Auditability</th><td>Step-level logs are straightforward</td><td>Requires traces of plans, prompts, tool calls, and outcomes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="examples">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Business examples</p>
+        <h2>Three decisions in practice</h2>
+      </div>
+
+      <article class="case-study">
+        <header class="case-header">
+          <div>
+            <p class="case-type">Example 1 / Finance</p>
+            <h3>Monthly invoice processing</h3>
+          </div>
+          <span class="recommendation-pill">Recommended: Workflow</span>
+        </header>
+        <div class="case-grid">
+          <div>
+            <h4>Scenario</h4>
+            <p>An accounts-payable team receives 5,000 invoices monthly in PDF, email, and portal formats.</p>
+            <h4>Problem</h4>
+            <p>The process must extract values, check purchase orders, apply approval limits, and route exceptions without duplicate or unauthorized payments.</p>
+          </div>
+          <div class="solution-card">
+            <h4>Fixed workflow</h4>
+            <ol>
+              <li>OCR and field extraction</li>
+              <li>Validate supplier and PO</li>
+              <li>Apply approval rules</li>
+              <li>Post or route for review</li>
+            </ol>
+          </div>
+          <div class="solution-card solution-card-agent">
+            <h4>AI agent</h4>
+            <p>The agent reads documents, identifies mismatches, requests missing context, queries systems, and proposes an action.</p>
+          </div>
+        </div>
+        <div class="case-conclusion">
+          <h4>Why the workflow wins</h4>
+          <p>Invoice intake and posting rules are repeatable and financially sensitive. A workflow is cheaper, faster, and easier to audit. An agent can improve extraction or assist true exceptions, but it should not own the posting decision.</p>
+        </div>
+      </article>
+
+      <article class="case-study">
+        <header class="case-header">
+          <div>
+            <p class="case-type">Example 2 / E-commerce</p>
+            <h3>Complex customer support resolution</h3>
+          </div>
+          <span class="recommendation-pill">Recommended: Hybrid</span>
+        </header>
+        <div class="case-grid">
+          <div>
+            <h4>Scenario</h4>
+            <p>A marketplace receives requests involving damaged products, missing orders, regional policies, and evidence from several systems.</p>
+            <h4>Problem</h4>
+            <p>Classifying and resolving every case with rigid forms misses context, while unrestricted agent actions could issue refunds incorrectly.</p>
+          </div>
+          <div class="solution-card">
+            <h4>Fixed workflow</h4>
+            <ol>
+              <li>Classify the request</li>
+              <li>Apply policy checks</li>
+              <li>Perform eligible refund or replacement</li>
+              <li>Escalate exceptions</li>
+            </ol>
+          </div>
+          <div class="solution-card solution-card-agent">
+            <h4>AI agent</h4>
+            <p>The agent gathers account context, summarizes evidence, recommends a remedy, and drafts a reply before using approved tools.</p>
+          </div>
+        </div>
+        <div class="case-conclusion">
+          <h4>Why hybrid works</h4>
+          <p>The agent handles interpretation and synthesis, but only predefined workflow actions may change an order or issue compensation. This separates conversational flexibility from controlled execution.</p>
+        </div>
+      </article>
+
+      <article class="case-study">
+        <header class="case-header">
+          <div>
+            <p class="case-type">Example 3 / Cybersecurity</p>
+            <h3>Security alert triage</h3>
+          </div>
+          <span class="recommendation-pill">Recommended: Agent-assisted</span>
+        </header>
+        <div class="case-grid">
+          <div>
+            <h4>Scenario</h4>
+            <p>A security operations team receives thousands of alerts from endpoint, identity, network, and cloud systems.</p>
+            <h4>Problem</h4>
+            <p>Analysts waste time correlating evidence and writing summaries, while risky containment actions require careful judgment and authorization.</p>
+          </div>
+          <div class="solution-card">
+            <h4>Fixed workflow</h4>
+            <ol>
+              <li>Normalize and deduplicate alerts</li>
+              <li>Run severity rules</li>
+              <li>Collect approved telemetry</li>
+              <li>Require analyst approval to contain</li>
+            </ol>
+          </div>
+          <div class="solution-card solution-card-agent">
+            <h4>AI agent</h4>
+            <p>The agent correlates evidence, checks relevant context, proposes hypotheses, and prepares an investigation brief.</p>
+          </div>
+        </div>
+        <div class="case-conclusion">
+          <h4>Why agent-assisted wins</h4>
+          <p>Evidence gathering and interpretation vary across incidents, so an agent can reduce analyst workload. Automatic containment remains tightly bounded to tested workflows and explicit approvals.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section section-dark" id="recommendations">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Recommendations</p>
+          <h2>A practical choice framework</h2>
+        </div>
+        <div class="recommendation-grid">
+          <article>
+            <span class="rec-index">01</span>
+            <h3>Choose a workflow when</h3>
+            <p>The task is repeatable, inputs are structured, regulations are strict, or the cost of failure is high. Start with the simplest state machine or pipeline.</p>
+          </article>
+          <article>
+            <span class="rec-index">02</span>
+            <h3>Use an agent when</h3>
+            <p>The task requires interpretation across changing context, there is no exhaustive rule set, and bounded uncertainty is acceptable.</p>
+          </article>
+          <article>
+            <span class="rec-index">03</span>
+            <h3>Prefer hybrid by default</h3>
+            <p>Let agents plan, summarize, explain, and recommend. Let workflows validate, authorize, execute, and record consequential actions.</p>
+          </article>
+        </div>
+        <blockquote>
+          <p>“Use a workflow when you know the path. Use an agent when you need help finding the path. Use a workflow again once the path becomes known.”</p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Workflows vs Agents · Architecture decision brief</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

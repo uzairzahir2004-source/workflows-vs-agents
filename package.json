@@ -1,0 +1,10 @@
+{
+  "name": "workflows-vs-agents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A design brief comparing fixed workflows and AI agents.",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/check.js"
+  }
+}
